@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Elite | Comunidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="auth-overlay" class="modal-overlay hidden" aria-hidden="true">
+        <div class="auth-card">
+            <button class="modal-close" type="button" onclick="fecharAuth()" aria-label="Fechar login">&times;</button>
+            <h1 class="logo-text">DRIVE <span>ELITE</span></h1>
+            <h2 id="auth-title">Login</h2>
+            <p class="auth-description" id="auth-description">Entre para curtir, comentar e registrar suas ações.</p>
+
+            <div class="input-group">
+                <input type="text" id="nome-cadastro" placeholder="Seu nome completo" style="display: none;">
+                <input type="email" id="email" placeholder="E-mail">
+                <input type="password" id="senha" placeholder="Senha">
+            </div>
+
+            <button id="btn-auth" class="btn-gold" type="button" onclick="executarAuth()">Entrar</button>
+            <p class="toggle-msg">
+                <span id="text-helper">Não possui conta?</span>
+                <button id="link-toggle" type="button" onclick="toggleAuthMode()">Cadastre-se</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="app" class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>DRIVE <span>ELITE</span></h1>
+            </div>
+
+            <div id="guest-card" class="profile-section">
+                <div class="guest-avatar">DE</div>
+                <h3>Visitante</h3>
+                <p class="role">Cadastre-se para ter perfil, foto e interagir.</p>
+                <button class="btn-main" type="button" onclick="abrirAuth('login')">LOGIN</button>
+                <button class="btn-secondary" type="button" onclick="abrirAuth('cadastro')">CADASTRAR</button>
+            </div>
+
+            <div id="user-card" class="profile-section hidden">
+                <img id="user-avatar" src="" class="avatar" alt="Foto do usuário logado">
+                <h3 id="user-nome">Usuário</h3>
+                <p class="role">Membro da comunidade</p>
+                <div class="stats">
+                    <div class="stat">
+                        <strong id="user-acoes">0</strong>
+                        <p>Ações</p>
+                    </div>
+                    <div class="stat">
+                        <strong id="user-likes">0</strong>
+                        <p>Likes</p>
+                    </div>
+                </div>
+                <button class="btn-main" type="button" onclick="mostrarModalAcao()">REGISTRAR</button>
+            </div>
+
+            <footer class="sidebar-footer">
+                <div class="social-links" aria-label="Redes sociais">
+                    <a href="#" aria-label="X">
+                        <img src="img/x.svg" alt="">
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <img src="img/tiktok.svg" alt="">
+                    </a>
+                    <a href="#" aria-label="TikTok">
+                        <img src="img/instagram.svg" alt="">
+                    </a>
+                </div>
+                <p>Copyright - 04/05/2026</p>
+            </footer>
+        </aside>
+
+        <main class="content">
+            <div class="top-actions">
+                <button id="top-logout" onclick="logout()" class="btn-logout hidden" type="button">Sair</button>
+            </div>
+
+            <header class="feed-header">
+                <div>
+                    <p class="eyebrow">Comunidade automotiva</p>
+                    <h2>Feed Drive Elite</h2>
+                    <p class="subtitle">Veja eventos, dicas e avaliações. Para curtir ou comentar, faça login.</p>
+                </div>
+                <div class="filters" aria-label="Filtros do feed">
+                    <button class="filter-btn active" type="button" data-tipo="">Todos</button>
+                    <button class="filter-btn" type="button" data-tipo="CARROS">Carros</button>
+                    <button class="filter-btn" type="button" data-tipo="EVENTOS">Eventos</button>
+                    <button class="filter-btn" type="button" data-tipo="DICAS">Dicas</button>
+                    <button class="filter-btn" type="button" data-tipo="AVALIAÇÕES">Avaliações</button>
+                </div>
+            </header>
+
+            <section class="new-post-card hidden" id="new-post-card">
+                <h3>Registrar nova ação</h3>
+                <div class="post-form-grid">
+                    <input id="acao-titulo" type="text" placeholder="Título">
+                    <select id="acao-tipo">
+                        <option value="CARROS">Carros</option>
+                        <option value="EVENTOS">Eventos</option>
+                        <option value="DICAS">Dicas</option>
+                        <option value="AVALIAÇÕES">Avaliações</option>
+                    </select>
+                    <input id="acao-imagem" type="url" placeholder="URL da imagem (opcional)">
+                    <textarea id="acao-descricao" placeholder="Descrição"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary" type="button" onclick="mostrarModalAcao(false)">Cancelar</button>
+                    <button class="btn-main" type="button" onclick="criarAcao()">Publicar</button>
+                </div>
+            </section>
+
+            <section id="feed-container" class="feed-list" aria-live="polite"></section>
+            <div class="pagination-container">
+
+                <button id="btn-prev" class="btn-pag" onclick="mudarPagina(currentPage - 1)">
+                    ‹
+                </button>
+
+                <button class="btn-pag active" onclick="irParaPagina(1)">
+                    1
+                </button>
+
+                <button class="btn-pag" onclick="irParaPagina(2)">
+                    2
+                </button>
+
+                <button class="btn-pag" onclick="irParaPagina(3)">
+                    3
+                </button>
+
+                <button class="btn-pag" onclick="irParaPagina(4)">
+                    4
+                </button>
+
+                <button id="btn-next" class="btn-pag" onclick="mudarPagina(currentPage + 1)">
+                    ›
+                </button>
+
+                <div id="page-info">
+                    Página 1 de 4
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/feed.js"></script>
+</body>
+
+</html>
